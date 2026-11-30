@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Calculation Tools</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Python Calculation Tools</h1>
+        <p>Simple Interest | Circle Area | Percentage</p>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>Circle Area</h2>
+            <p>Calculate the area of a circle</p>
+
+            <form method="POST">
+                <input type="hidden" name="calculation" value="circle">
+
+                <label>Enter Radius</label>
+                <input type="number" step="any" name="radius"
+                       placeholder="Enter radius" required>
+
+                <button type="submit">Calculate Area</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Percentage</h2>
+            <p>Calculate your percentage</p>
+
+            <form method="POST">
+                <input type="hidden" name="calculation" value="percentage">
+
+                <label>Obtain Marks</label>
+                <input type="number" step="any" name="obtain"
+                       placeholder="Enter obtain value" required>
+
+                <label>Total Marks</label>
+                <input type="number" step="any" name="total"
+                       placeholder="Enter total value" required>
+
+                <button type="submit">Calculate Percentage</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Simple Interest</h2>
+            <p>Calculate simple interest</p>
+
+            <form method="POST">
+                <input type="hidden" name="calculation" value="interest">
+
+                <label>Principal Amount</label>
+                <input type="number" step="any" name="price"
+                       placeholder="Enter price value" required>
+
+                <label>Rate of Interest</label>
+                <input type="number" step="any" name="rate"
+                       placeholder="Enter rate of interest" required>
+
+                <label>Time Duration</label>
+                <input type="number" step="any" name="time"
+                       placeholder="Enter time duration" required>
+
+                <button type="submit">Calculate Interest</button>
+            </form>
+        </section>
+
+        {% if result %}
+        <div class="result">
+            <h3>Calculation Result</h3>
+            <p>{{ result }}</p>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <p>Created using Python and Flask</p>
+    </footer>
+
+</body>
+</html>
